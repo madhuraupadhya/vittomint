@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VittoMint</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#1A1A1A",
+            secondary: "#2A2A2A",
+            accent: "#2ED3B7",
+            accentHover: "#14B8A6",
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .glow:hover {
+      box-shadow: 0 0 20px rgba(46, 211, 183, 0.4);
+    }
+  </style>
+</head>
+
+<body class="bg-primary text-white font-sans">
+
+  <!-- Navbar -->
+  <header class="fixed w-full top-0 z-50 bg-primary/80 backdrop-blur border-b border-gray-800">
+    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center text-black font-bold">
+          V
+        </div>
+        <h1 class="text-xl font-bold">Vitto<span class="text-accent">Mint</span></h1>
+      </div>
+
+      <nav class="space-x-6 hidden md:block">
+        <a href="#" class="hover:text-accent">Home</a>
+        <a href="#products" class="hover:text-accent">Products</a>
+        <a href="#contact" class="hover:text-accent">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center pt-20 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+
+      <!-- Left -->
+      <div data-aos="fade-right">
+        <h2 class="text-5xl font-bold mb-6">
+          Scalable ERP <br>
+          <span class="text-accent">Software Solutions</span>
+        </h2>
+
+        <p class="text-gray-400 mb-6">
+          ERP systems for Manufacturing, Services, Distribution,
+          eCommerce and Restaurants.
+        </p>
+
+        <div class="flex gap-4">
+          <button class="bg-accent hover:bg-accentHover text-black px-6 py-3 rounded-xl font-semibold glow">
+            Get Started
+          </button>
+          <button class="border border-gray-700 px-6 py-3 rounded-xl hover:bg-secondary">
+            View Products
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Image -->
+      <div data-aos="fade-left">
+        <img src="https://illustrations.popsy.co/gray/web-design.svg" alt="hero" class="w-full">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="max-w-6xl mx-auto py-20 px-6">
+    <h3 class="text-3xl font-semibold text-center mb-12" data-aos="fade-up">
+      Our Products
+    </h3>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- Card -->
+      <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-accent glow" data-aos="zoom-in">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="w-12 mb-4"/>
+        <h4 class="text-xl font-semibold mb-2">ERP for Manufacturing</h4>
+        <p class="text-gray-400">Production & inventory management.</p>
+      </div>
+
+      <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-accent glow" data-aos="zoom-in">
+        <img src="https://cdn-icons-png.flaticon.com/512/2920/2920277.png" class="w-12 mb-4"/>
+        <h4 class="text-xl font-semibold mb-2">ERP for Services</h4>
+        <p class="text-gray-400">Projects & client workflows.</p>
+      </div>
+
+      <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-accent glow" data-aos="zoom-in">
+        <img src="https://cdn-icons-png.flaticon.com/512/1046/1046857.png" class="w-12 mb-4"/>
+        <h4 class="text-xl font-semibold mb-2">ERP for Distribution</h4>
+        <p class="text-gray-400">Logistics & warehouse tracking.</p>
+      </div>
+
+      <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-accent glow" data-aos="zoom-in">
+        <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png" class="w-12 mb-4"/>
+        <h4 class="text-xl font-semibold mb-2">eCommerce Solutions</h4>
+        <p class="text-gray-400">Online stores & integrations.</p>
+      </div>
+
+      <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-accent glow" data-aos="zoom-in">
+        <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" class="w-12 mb-4"/>
+        <h4 class="text-xl font-semibold mb-2">Restaurant ERP</h4>
+        <p class="text-gray-400">Kitchen & billing systems.</p>
+      </div>
+
+      <div class="glass p-6 rounded-2xl border border-gray-800 hover:border-accent glow" data-aos="zoom-in">
+        <img src="https://cdn-icons-png.flaticon.com/512/2721/2721293.png" class="w-12 mb-4"/>
+        <h4 class="text-xl font-semibold mb-2">Custom Software</h4>
+        <p class="text-gray-400">Tailored business solutions.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="bg-secondary py-20 text-center">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
+
+      <div data-aos="fade-up">
+        <h4 class="text-4xl font-bold text-accent">10+</h4>
+        <p class="text-gray-400">Years Experience</p>
+      </div>
+
+      <div data-aos="fade-up">
+        <h4 class="text-4xl font-bold text-accent">100+</h4>
+        <p class="text-gray-400">Projects</p>
+      </div>
+
+      <div data-aos="fade-up">
+        <h4 class="text-4xl font-bold text-accent">95%</h4>
+        <p class="text-gray-400">Client Satisfaction</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 text-center px-6">
+    <div class="max-w-xl mx-auto glass p-8 rounded-2xl border border-gray-800" data-aos="fade-up">
+      <h3 class="text-3xl font-semibold mb-4">Let’s Build Together</h3>
+      <p class="text-gray-400 mb-6">
+        Tell us your requirement and we’ll get back to you.
+      </p>
+
+      <button class="bg-accent hover:bg-accentHover text-black px-8 py-3 rounded-xl font-semibold glow">
+        Contact Us
+      </button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-gray-800 py-6 text-center text-gray-500">
+    © 2026 VittoMint
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800 });
+  </script>
+
+</body>
+</html>
