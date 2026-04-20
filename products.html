@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products — VittoMint</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .page-hero { padding: 140px 0 48px; text-align: center; }
+    .page-hero h1 { font-size: clamp(40px, 6vw, 64px); margin: 16px 0 20px; font-weight: 600; }
+    .page-hero h1 .accent {
+      background: linear-gradient(110deg, var(--accent) 0%, #5EEAD4 50%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .page-hero p { font-size: 18px; max-width: 640px; margin: 0 auto; }
+
+    .filter-bar {
+      display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+      padding: 32px 0 48px;
+    }
+    .filter-chip {
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-muted); cursor: pointer; font-size: 13px; font-weight: 500;
+      transition: all 0.2s;
+    }
+    .filter-chip:hover { border-color: var(--border-hi); color: var(--text); }
+    .filter-chip.active { background: var(--accent); color: #061018; border-color: var(--accent); }
+
+    .product-list {
+      display: grid; grid-template-columns: 1fr; gap: 20px;
+    }
+    .product-row {
+      display: grid; grid-template-columns: 72px 1.3fr 2fr auto;
+      gap: 28px; align-items: center;
+      padding: 28px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: all 0.25s;
+    }
+    .product-row:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px -24px var(--accent-glow);
+    }
+    .product-row .mark {
+      width: 64px; height: 64px; border-radius: 14px;
+      background: var(--accent-soft); display: grid; place-items: center; color: var(--accent);
+    }
+    .product-row .mark svg { width: 28px; height: 28px; }
+    .product-row h3 { font-size: 20px; margin-bottom: 4px; font-weight: 600; }
+    .product-row .tagline { font-size: 13px; color: var(--text-dim); font-family: 'JetBrains Mono'; }
+    .product-row .desc { font-size: 14px; line-height: 1.6; }
+    .product-row .feats {
+      display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+    }
+    .product-row .feats span {
+      font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      background: var(--surface-hi); border: 1px solid var(--border);
+      color: var(--text-muted); font-weight: 500;
+    }
+    .product-row .go {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--surface-hi); border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .product-row:hover .go { background: var(--accent); color: #061018; border-color: var(--accent); }
+
+    /* Features grid (platform-level) */
+    .platform {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+    .plat-card {
+      padding: 28px;
+    }
+    .plat-card .icn {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .plat-card .icn svg { width: 22px; height: 22px; }
+    .plat-card h4 { font-size: 17px; margin-bottom: 8px; font-weight: 600; }
+    .plat-card p { font-size: 14px; }
+
+    /* Integrations */
+    .integrations {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .integ {
+      padding: 22px 16px; text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: all 0.2s;
+    }
+    .integ:hover { border-color: var(--accent-hover); }
+    .integ .logo-cell {
+      width: 48px; height: 48px; margin: 0 auto 12px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-family: 'Space Grotesk'; font-weight: 700; font-size: 18px;
+      color: #061018; background: var(--accent);
+    }
+    .integ .nm { font-size: 13px; font-weight: 500; }
+    .integ .ds { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+
+    /* Compare table */
+    .compare {
+      border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+      background: var(--surface);
+    }
+    .compare table { width: 100%; border-collapse: collapse; }
+    .compare th, .compare td {
+      padding: 16px 20px; text-align: left;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare th {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--text-dim); font-weight: 600;
+      background: var(--surface-hi);
+    }
+    .compare td.check { text-align: center; }
+    .compare .ok { color: var(--accent); font-weight: 700; }
+    .compare .no { color: var(--text-dim); }
+    .compare tr:last-child td { border-bottom: 0; }
+
+    @media (max-width: 960px) {
+      .product-row { grid-template-columns: 56px 1fr; gap: 16px; }
+      .product-row .desc-wrap, .product-row .go { grid-column: 1 / -1; }
+      .platform, .integrations { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .platform, .integrations { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="shell.js"></script>
+</head>
+<body>
+  <div id="vm-nav"></div>
+
+  <section class="page-hero container">
+    <span class="eyebrow">Products</span>
+    <h1>Ten modules, <span class="accent">one platform.</span></h1>
+    <p>Every module shares data, users and audit trails — so you can enable what you need and add the rest as you grow.</p>
+  </section>
+
+  <div class="container">
+    <div class="filter-bar" id="filter-bar"></div>
+  </div>
+
+  <section class="container" style="padding-bottom: 64px;">
+    <div class="product-list" id="product-list"></div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Platform</span>
+        <h2>Shared foundations that power every module.</h2>
+        <p>Features we built once so every team gets them everywhere.</p>
+      </div>
+      <div class="platform reveal" id="platform"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Integrations</span>
+        <h2>Plays well with your existing stack.</h2>
+      </div>
+      <div class="integrations reveal" id="integrations"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why VittoMint</span>
+        <h2>How we compare.</h2>
+      </div>
+      <div class="compare reveal">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th style="text-align:center;">VittoMint</th>
+              <th style="text-align:center;">Legacy ERP</th>
+              <th style="text-align:center;">Point tools</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card reveal" style="padding: 56px; text-align: center; background: linear-gradient(135deg, var(--accent-soft), transparent);">
+        <h2 style="font-size: 36px; margin-bottom: 16px;">See it in your workflow.</h2>
+        <p style="font-size: 16px; max-width: 480px; margin: 0 auto 28px;">30 minutes with our team, tailored to your industry.</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a href="index.html#contact" class="btn btn-primary">Book demo →</a>
+          <a href="about.html" class="btn btn-ghost">Meet the team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="vm-footer"></div>
+
+  <script>
+    VM.buildNav('products');
+    VM.buildFooter();
+    VM.observeReveals();
+
+    const I = {
+      factory: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20V9l6 4V9l6 4V9l6 4v7H2Z"/><path d="M6 20v-4M10 20v-4M14 20v-4M18 20v-4"/></svg>',
+      briefcase: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>',
+      truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V6h11v10"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+      cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
+      chef: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11a4 4 0 1 1 4-5 4 4 0 0 1 4 0 4 4 0 1 1 4 5v8H6z"/><path d="M6 16h12"/></svg>',
+      code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+      users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+      chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 4 5-6"/></svg>',
+      shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+      cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.7-1.3A5 5 0 0 0 6 19z"/></svg>',
+      zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>',
+      receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l3-2 3 2 3-2 3 2 3-2 1 2V2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+      layers: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>',
+    };
+
+    const products = [
+      { id: 'manufacturing', cat: 'industry', icon: 'factory', t: 'Manufacturing ERP',
+        line: 'make.vittomint.app', d: 'Production planning, bill of materials, work orders and shop-floor tracking — wired to inventory and finance from day one.',
+        feats: ['BOM & routing','MRP','Quality control','Traceability'] },
+      { id: 'services', cat: 'industry', icon: 'briefcase', t: 'Services ERP',
+        line: 'pro.vittomint.app', d: 'Project tracking, utilization, timesheets and milestone billing for agencies, consultancies and professional firms.',
+        feats: ['Timesheets','Project P&L','Retainers','Resource plan'] },
+      { id: 'distribution', cat: 'industry', icon: 'truck', t: 'Distribution ERP',
+        line: 'flow.vittomint.app', d: 'Multi-warehouse stock, purchase planning, dispatch routing and last-mile visibility for distributors.',
+        feats: ['Multi-warehouse','Purchase plan','Routing','Returns'] },
+      { id: 'ecommerce', cat: 'industry', icon: 'cart', t: 'eCommerce Suite',
+        line: 'shop.vittomint.app', d: 'Sync inventory, orders and fulfilment across Shopify, Amazon, Flipkart and your own storefront — with one source of truth.',
+        feats: ['Multi-channel','Fulfilment','Returns','Pricing'] },
+      { id: 'restaurant', cat: 'industry', icon: 'chef', t: 'Restaurant POS',
+        line: 'dine.vittomint.app', d: 'Tablet POS, kitchen display, table management and multi-outlet billing built for high-volume F&B operations.',
+        feats: ['KDS','Table plan','Multi-outlet','Online orders'] },
+      // { id: 'custom', cat: 'industry', icon: 'code', t: 'Custom Software',
+      //   line: 'build.vittomint.app', d: 'When off-the-shelf doesn\'t fit, our engineering team builds tailored modules on the VittoMint platform.',
+      //   feats: ['Bespoke','API-first','Embedded','On-prem'] },
+
+      // { id: 'finance', cat: 'platform', icon: 'receipt', t: 'Finance & Accounting',
+      //   line: 'ledger.vittomint.app', d: 'GL, AR/AP, tax compliance and consolidated reporting across subsidiaries — IFRS and IndAS ready.',
+      //   feats: ['Multi-entity','Tax','IFRS','Audit trail'] },
+      { id: 'hr', cat: 'platform', icon: 'users', t: 'HR & Payroll',
+        line: 'people.vittomint.app', d: 'Hiring, onboarding, leave, payroll and performance in one place — with compliance for 14 jurisdictions.',
+        feats: ['Payroll','Leave','Onboarding','Reviews'] },
+      // { id: 'analytics', cat: 'platform', icon: 'chart', t: 'Analytics & BI',
+      //   line: 'insights.vittomint.app', d: 'Custom dashboards, scheduled reports and live alerts on top of every module\'s data.',
+      //   feats: ['Dashboards','Scheduled reports','Alerts','SQL access'] },
+      // { id: 'mobile', cat: 'platform', icon: 'phone', t: 'Mobile & Field Apps',
+      //   line: 'field.vittomint.app', d: 'iOS and Android apps for field teams — delivery, sales, service and supervisors — with offline mode.',
+      //   feats: ['Offline','iOS + Android','GPS','Scan'] },
+    ];
+
+    const categories = [
+      { id: 'all', name: 'All products' },
+      { id: 'industry', name: 'Industry ERP' },
+      { id: 'platform', name: 'Platform' },
+    ];
+    let activeCat = 'all';
+
+    const bar = document.getElementById('filter-bar');
+    bar.innerHTML = categories.map(c => `<div class="filter-chip ${c.id===activeCat?'active':''}" data-cat="${c.id}">${c.name}</div>`).join('');
+    bar.querySelectorAll('.filter-chip').forEach(ch => ch.onclick = () => {
+      activeCat = ch.dataset.cat;
+      bar.querySelectorAll('.filter-chip').forEach(c => c.classList.toggle('active', c.dataset.cat === activeCat));
+      renderList();
+    });
+
+    function renderList() {
+      const list = products.filter(p => activeCat === 'all' || p.cat === activeCat);
+      document.getElementById('product-list').innerHTML = list.map(p => `
+        <div class="product-row reveal" data-id="${p.id}">
+          <div class="mark">${I[p.icon]}</div>
+          <div>
+            <h3>${p.t}</h3>
+            <div class="tagline">${p.line}</div>
+          </div>
+          <div class="desc-wrap">
+            <div class="desc">${p.d}</div>
+            <div class="feats">${p.feats.map(f => `<span>${f}</span>`).join('')}</div>
+          </div>
+          <a href="index.html#contact" class="go" aria-label="Learn more">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      `).join('');
+      VM.observeReveals();
+    }
+    renderList();
+
+    // Platform features
+    const platform = [
+      { icon:'shield', t:'SOC 2 + encryption', d:'AES-256 at rest, TLS 1.3 in transit, SOC 2 Type II audited annually.' },
+      { icon:'cloud', t:'Cloud or on-prem', d:'Deploy on our hosted cloud, your VPC, or fully on-premise for regulated industries.' },
+      { icon:'zap', t:'Fast by default', d:'Sub-300ms interactions on lists of 100k rows, even on mid-range hardware.' },
+      { icon:'users', t:'Roles & SSO', d:'Granular permissions, SCIM provisioning, SAML SSO with Okta, Google, Azure AD.' },
+      { icon:'layers', t:'Open API', d:'REST + GraphQL + webhooks. Every UI action is an API call — we use it ourselves.' },
+      { icon:'chart', t:'Live dashboards', d:'Drag-and-drop dashboards with 40+ widget types and scheduled PDF exports.' },
+    ];
+    document.getElementById('platform').innerHTML = platform.map(p => `
+      <div class="card card-hover plat-card">
+        <div class="icn">${I[p.icon]}</div>
+        <h4>${p.t}</h4>
+        <p>${p.d}</p>
+      </div>
+    `).join('');
+
+    // Integrations
+    const integs = [
+      ['S','Shopify','eCommerce'], ['A','Amazon','Marketplace'], ['Q','QuickBooks','Accounting'],
+      ['T','Tally','Accounting'], ['Z','Zoho','CRM'], ['H','HubSpot','CRM'],
+      ['St','Stripe','Payments'], ['R','Razorpay','Payments'], ['D','DHL','Shipping'],
+      ['F','FedEx','Shipping'], ['G','Gmail','Email'], ['Sl','Slack','Messaging'],
+    ];
+    document.getElementById('integrations').innerHTML = integs.map(([l,n,d]) => `
+      <div class="integ">
+        <div class="logo-cell">${l}</div>
+        <div class="nm">${n}</div>
+        <div class="ds">${d}</div>
+      </div>
+    `).join('');
+
+    // Compare
+    const compare = [
+      ['All modules share one data model','ok','no','no'],
+      ['Go live in under 4 weeks','ok','no','ok'],
+      ['Monthly pricing, cancel anytime','ok','no','ok'],
+      ['Dedicated success manager','ok','ok','no'],
+      ['Custom modules on request','ok','no','no'],
+      ['SOC 2 Type II & SSO included','ok','ok','no'],
+      ['Deploys on-prem if needed','ok','ok','no'],
+    ];
+    const mk = v => v === 'ok' ? '<span class="ok">●</span>' : '<span class="no">—</span>';
+    document.getElementById('compare-body').innerHTML = compare.map(([f,a,b,c]) => `
+      <tr>
+        <td>${f}</td>
+        <td class="check">${mk(a)}</td>
+        <td class="check">${mk(b)}</td>
+        <td class="check">${mk(c)}</td>
+      </tr>
+    `).join('');
+  </script>
+</body>
+</html>

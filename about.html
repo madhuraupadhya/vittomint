@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — VittoMint</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    .page-hero { padding: 140px 0 48px; text-align: center; }
+    .page-hero h1 { font-size: clamp(40px, 6vw, 68px); margin: 16px 0 20px; font-weight: 600; }
+    .page-hero h1 .accent {
+      background: linear-gradient(110deg, var(--accent) 0%, #5EEAD4 50%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .page-hero p { font-size: 18px; max-width: 640px; margin: 0 auto; }
+
+    /* Mission */
+    .mission {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center;
+    }
+    .mission h2 { font-size: clamp(28px, 3vw, 40px); margin-bottom: 20px; }
+    .mission p { font-size: 16px; margin-bottom: 14px; }
+    .mission-visual {
+      border-radius: 20px; border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 32px; position: relative; overflow: hidden;
+      min-height: 320px;
+    }
+    .mission-visual::before {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 40px 40px;
+      opacity: 0.4;
+    }
+    .mission-kv {
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      height: 100%;
+    }
+    .kv-tile {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .kv-tile .lbl { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .kv-tile .v { font-family: 'Space Grotesk'; font-size: 26px; font-weight: 600; margin-top: 8px;
+      background: linear-gradient(135deg, var(--accent), #5EEAD4);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .kv-tile .d { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Timeline / story */
+    .timeline {
+      position: relative;
+      padding: 24px 0;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute; left: 50%; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(var(--accent), transparent);
+      transform: translateX(-1px);
+    }
+    .t-item {
+      display: grid; grid-template-columns: 1fr 120px 1fr; gap: 32px;
+      margin-bottom: 48px;
+      align-items: start;
+    }
+    .t-item:last-child { margin-bottom: 0; }
+    .t-year {
+      font-family: 'Space Grotesk'; font-size: 20px; font-weight: 600;
+      color: var(--accent);
+      text-align: center;
+      padding: 10px 0;
+      background: var(--bg);
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      position: relative; z-index: 2;
+    }
+    .t-body {
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .t-body h5 { font-size: 17px; margin-bottom: 8px; font-weight: 600; }
+    .t-body p { font-size: 14px; line-height: 1.6; }
+    .t-item.left .t-body { grid-column: 1; text-align: right; }
+    .t-item.right .t-body { grid-column: 3; text-align: left; }
+    .t-item.left .spacer { grid-column: 3; }
+    .t-item.right .spacer { grid-column: 1; }
+
+    /* Values */
+    .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .value-card { padding: 28px; }
+    .value-card .num {
+      font-family: 'JetBrains Mono'; font-size: 11px; color: var(--accent);
+      letter-spacing: 0.08em; margin-bottom: 14px;
+    }
+    .value-card h4 { font-size: 18px; margin-bottom: 10px; font-weight: 600; }
+    .value-card p { font-size: 14px; }
+
+    /* Team */
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .team-card {
+      padding: 20px; text-align: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.2s;
+    }
+    .team-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .team-avatar {
+      width: 96px; height: 96px; margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #38BDF8);
+      display: grid; place-items: center;
+      font-family: 'Space Grotesk'; font-weight: 700; font-size: 32px;
+      color: #061018;
+    }
+    .team-card .name { font-weight: 600; font-size: 15px; }
+    .team-card .role { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .team-card .line { font-size: 11px; color: var(--text-dim); font-family: 'JetBrains Mono'; margin-top: 10px; }
+
+    /* Press / milestones */
+    .milestones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+      background: var(--surface); }
+    .mile { padding: 32px; text-align: center; border-right: 1px solid var(--border); }
+    .mile:last-child { border-right: 0; }
+    .mile .big {
+      font-family: 'Space Grotesk'; font-size: 40px; font-weight: 600;
+      background: linear-gradient(135deg, var(--accent), #5EEAD4);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .mile .lbl { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Office locations */
+    .offices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .office {
+      padding: 22px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .office .city { font-family: 'Space Grotesk'; font-size: 18px; font-weight: 600; }
+    .office .addr { font-size: 13px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; }
+    .office .pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 11px; font-weight: 600; margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 960px) {
+      .mission { grid-template-columns: 1fr; }
+      .timeline::before { left: 16px; transform: none; }
+      .t-item { grid-template-columns: 32px 1fr; gap: 16px; }
+      .t-year { grid-column: 1; font-size: 12px; padding: 6px 2px; }
+      .t-body { grid-column: 2; text-align: left !important; }
+      .t-item .spacer { display: none; }
+      .values, .team-grid, .milestones, .offices { grid-template-columns: 1fr 1fr; }
+      .mile { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 600px) {
+      .values, .team-grid, .milestones, .offices { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script src="shell.js"></script>
+</head>
+<body>
+  <div id="vm-nav"></div>
+
+  <section class="page-hero container">
+    <span class="eyebrow">About us</span>
+    <h1>Software that respects <span class="accent">how work actually happens.</span></h1>
+    <p>VittoMint builds honest, fast ERP software for the businesses that keep real economies running — factories, distributors, restaurants, and the services firms that support them.</p>
+  </section>
+
+  <!-- Mission -->
+  <section class="section">
+    <div class="container">
+      <div class="mission reveal">
+        <div>
+          <span class="eyebrow">Our mission</span>
+          <h2 style="margin-top:16px;">Give every business the back-office of a Fortune 500 — without the Fortune 500 price tag.</h2>
+          <p>For too long, the choice has been a clunky legacy ERP that takes 18 months to deploy, or a dozen point tools stitched together with spreadsheets and duct tape.</p>
+          <p>We build the third option: one platform, ten modules, and a team that implements it for you in weeks, not quarters.</p>
+        </div>
+        <div class="mission-visual">
+          <div class="mission-kv">
+            <div class="kv-tile"><div><span class="lbl">Founded</span><div class="v">2016</div></div><div class="d">In a single office in Bangalore</div></div>
+            <div class="kv-tile"><div><span class="lbl">Team</span><div class="v">62</div></div><div class="d">Across engineering, design and success</div></div>
+            <div class="kv-tile"><div><span class="lbl">Customers</span><div class="v">240+</div></div><div class="d">In manufacturing, services, retail</div></div>
+            <div class="kv-tile"><div><span class="lbl">Countries</span><div class="v">14</div></div><div class="d">Deployments on 3 continents</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story / Timeline -->
+  <section class="section" id="story">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Our story</span>
+        <h2>How VittoMint started.</h2>
+        <p>It didn't start as a product. It started as a problem two of us couldn't stop thinking about.</p>
+      </div>
+
+      <div class="card reveal" style="max-width: 820px; margin: 0 auto 64px; padding: 40px;">
+        <p style="color: var(--text); font-size: 16px; margin-bottom: 14px;">
+          In 2015, our founders — Anika and Vihaan — were running operations at a mid-sized components manufacturer in Pune.
+          They had three systems for inventory, one for billing, two for HR, and a stack of Excel files tying them together.
+          Every Monday meeting started with the same argument: <em style="color:var(--accent); font-style:normal;">which number is right?</em>
+        </p>
+        <p style="color: var(--text); font-size: 16px; margin-bottom: 14px;">
+          They tried every ERP on the market. The enterprise ones took a year to deploy and cost more than the company's annual IT budget. The cheaper ones broke the moment they hit a real factory workflow.
+          So one weekend in 2016, with a rented server and a borrowed domain, they started building something that wouldn't.
+        </p>
+        <p style="color: var(--text); font-size: 16px;">
+          Ten years later, VittoMint runs the back office of 240+ businesses across 14 countries.
+          The original components factory in Pune? Still customer #1 — and their Monday meetings now start with a single dashboard.
+        </p>
+      </div>
+
+      <div class="timeline reveal" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Principles</span>
+        <h2>How we build.</h2>
+      </div>
+      <div class="values reveal" id="values"></div>
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section class="section">
+    <div class="container">
+      <div class="milestones reveal">
+        <div class="mile"><div class="big">240+</div><div class="lbl">Customers served</div></div>
+        <div class="mile"><div class="big">14</div><div class="lbl">Countries</div></div>
+        <div class="mile"><div class="big">62</div><div class="lbl">Team members</div></div>
+        <div class="mile"><div class="big">99.95%</div><div class="lbl">Uptime last 12 months</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section" id="team">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Leadership</span>
+        <h2>The people behind VittoMint.</h2>
+      </div>
+      <div class="team-grid reveal" id="team-grid"></div>
+    </div>
+  </section>
+
+  <!-- Offices -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Offices</span>
+        <h2>Where to find us.</h2>
+      </div>
+      <div class="offices reveal center">
+        <div class="office">
+          <div class="pill">Headquarters</div>
+          <div class="city">Bangalore</div>
+          <div class="addr">4th floor, Prestige Atrium<br>Banashakari 6th stage<br>Bangalore 56109, India</div>
+        </div>
+        <!-- <div class="office">
+          <div class="pill">Engineering</div>
+          <div class="city">Pune</div>
+          <div class="addr">2nd floor, Amar Business Zone<br>Baner Road<br>Pune 411045, India</div>
+        </div>
+        <div class="office">
+          <div class="pill">Americas</div>
+          <div class="city">Austin</div>
+          <div class="addr">1201 S Congress Ave, Suite 210<br>Austin, TX 78704<br>United States</div>
+        </div> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="card reveal" style="padding: 56px; text-align: center; background: linear-gradient(135deg, var(--accent-soft), transparent);">
+        <h2 style="font-size: 36px; margin-bottom: 16px;">Want to help build the next decade of VittoMint?</h2>
+        <p style="font-size: 16px; max-width: 480px; margin: 0 auto 28px;">We're hiring across engineering, design and customer success — in Bangalore and remote.</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <a href="/cdn-cgi/l/email-protection#98fbf9eafdfdeaebd8eef1ececf7f5f1f6ecb6fbf7f5" class="btn btn-primary">See open roles →</a>
+          <a href="index.html#contact" class="btn btn-ghost">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="vm-footer"></div>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js" defer></script><script>
+    VM.buildNav('about');
+    VM.buildFooter();
+    VM.observeReveals();
+
+    // Timeline
+    const story = [
+      ['2015','Origin','Anika and Vihaan are running ops at a components factory. Three systems, six spreadsheets, zero single source of truth.','left'],
+      ['2016','First prototype','A weekend project becomes a nightly one. The first version — just inventory + orders — goes live at the factory.','right'],
+      ['2018','First paying customers','Five manufacturers in Pune are running on VittoMint. The team grows to seven.','left'],
+      ['2020','Platform pivot','VittoMint becomes a modular platform. Services, Distribution and Restaurant modules launch over 18 months.','right'],
+      ['2022','International','First customers in Southeast Asia and the Middle East. The team crosses 30 and opens a second office in Bangalore.','left'],
+      ['2024','eCommerce + Mobile','The eCommerce suite and mobile apps ship. Customer count hits 200.','right'],
+      ['2026','Today','240+ customers, 62 team members, 14 countries — and Customer #1 is still running VittoMint.','left'],
+    ];
+    document.getElementById('timeline').innerHTML = story.map(([y, t, d, s]) => `
+      <div class="t-item ${s}">
+        ${s === 'right' ? '<div class="spacer"></div>' : ''}
+        <div class="t-body"><h5>${t}</h5><p>${d}</p></div>
+        <div class="t-year">${y}</div>
+        ${s === 'left' ? '<div class="spacer"></div>' : ''}
+      </div>
+    `).join('');
+
+    // Values
+    const values = [
+      ['01','Honest by default','We quote real prices, real timelines and real limitations. No hidden implementation fees, ever.'],
+      ['02','Ship weekly','Every module ships improvements every week. Customers see release notes, not roadmaps.'],
+      ['03','Fast or it doesn\'t count','We benchmark every screen at 100k rows. If it\'s slow, it\'s a bug.'],
+      ['04','Your data is yours','Export everything, anytime, in open formats. Even if you leave.'],
+    ];
+    document.getElementById('values').innerHTML = values.map(([n,t,d]) => `
+      <div class="card card-hover value-card">
+        <div class="num">${n}</div>
+        <h4>${t}</h4>
+        <p>${d}</p>
+      </div>
+    `).join('');
+
+    // Team
+    const team = [
+      ['MU','Madhura upadhya','Co-founder & CEO','prev. ops @ Helix Components'],
+      ['RK','Rakshith Kumar','Co-founder & CTO','prev. staff eng @ Flipkart'],
+      ['PM','Priyanka M.','Head of Product','prev. PM @ Zoho'],
+      ['RT','Rohit T.','Head of Engineering','prev. eng lead @ Razorpay'],
+      // ['NG','Nandini G.','Head of Design','prev. design @ Swiggy'],
+      // ['SA','Saurav A.','Head of Success','prev. ops @ Udaan'],
+      // ['IK','Isha K.','Head of Sales','prev. sales @ Freshworks'],
+      // ['DV','Daksh V.','Head of Finance','prev. CFO @ Cleartrip'],
+    ];
+    document.getElementById('team-grid').innerHTML = team.map(([i,n,r,l]) => `
+      <div class="team-card">
+        <div class="team-avatar">${i}</div>
+        <div class="name">${n}</div>
+        <div class="role">${r}</div>
+        <!-- <div class="line">${l}</div> -->
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>
